@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SM KINGDOM</title>
+    <style>
+        /* التنسيق الأساسي والنيون */
+        body { margin: 0; background-color: #050505; color: #00f2ff; font-family: sans-serif; }
+        
+        /* شاشة التحميل */
+        #loader { position: fixed; inset: 0; background: #050505; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; }
+        .logo-spin { width: 100px; height: 100px; border: 3px solid #00f2ff; border-radius: 50%; box-shadow: 0 0 15px #00f2ff; animation: spin 2s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* القائمة الجانبية */
+        #sidebar { position: fixed; right: -250px; top: 0; width: 250px; height: 100%; background: #111; transition: 0.3s; padding-top: 50px; border-left: 2px solid #00f2ff; }
+        .menu-item { padding: 20px; color: #fff; cursor: pointer; border-bottom: 1px solid #333; }
+        
+        /* المتجر */
+        .header { display: flex; justify-content: space-between; padding: 20px; border-bottom: 1px solid #00f2ff; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { border: 1px solid #00f2ff; padding: 15px; border-radius: 10px; text-align: center; }
+        button { background: #00f2ff; border: none; padding: 10px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شاشة التحميل -->
+    <div id="loader"><div class="logo-spin"></div><div style="font-size: 20px;">جاري التحميل...</div></div>
+
+    <!-- 2. القائمة الجانبية -->
+    <div id="sidebar">
+        <div class="menu-item" onclick="closeMenu()">إغلاق القائمة</div>
+        <div class="menu-item">الطاقم</div>
+        <div class="menu-item">القوانين</div>
+        <div class="menu-item">المتجر</div>
+    </div>
+
+    <!-- 3. المحتوى -->
+    <div class="header">
+        <div onclick="openMenu()" style="cursor: pointer; font-size: 30px;">☰</div>
+        <h1>SM KINGDOM</h1>
+    </div>
+
+    <div class="product-grid">
+        <div class="card"><h3>حزمة الـ VIP</h3><button onclick="buy('VIP')">شراء</button></div>
+        <div class="card"><h3>حزمة التهديد</h3><button onclick="buy('التهديد')">شراء</button></div>
+    </div>
+
+    <script>
+        // إخفاء التحميل
+        setTimeout(() => document.getElementById('loader').style.display = 'none', 3000);
+        
+        // وظائف القائمة
+        function openMenu() { document.getElementById('sidebar').style.right = '0'; }
+        function closeMenu() { document.getElementById('sidebar').style.right = '-250px'; }
+        
+        // الشراء
+        function buy(item) { alert("تم طلب " + item + " بنجاح!"); }
+    </script>
+</body>
+</html>
+
